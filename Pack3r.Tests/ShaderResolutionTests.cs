@@ -67,7 +67,6 @@ public sealed class ShaderResolutionTests : IDisposable
             Resources = [],
             ReferenceResources = [],
             MiscModels = [],
-            HasStyleLights = false,
         };
 
         var parser = new ShaderParser(

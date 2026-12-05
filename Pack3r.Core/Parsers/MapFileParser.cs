@@ -43,7 +43,6 @@ public class MapFileParser(
         var className = new ByteBuffer();
         var previousTexture = new ByteBuffer();
         bool hasTerrain = false;
-        bool hasStyleLights = false;
 
         List<QString> unsupTerrains = [];
 
@@ -215,7 +214,6 @@ public class MapFileParser(
             Resources = resources,
             ReferenceResources = referenceResources,
             MiscModels = miscModels,
-            HasStyleLights = hasStyleLights,
         };
 
         void AddTexture(in LineRef line, ReadOnlySpan<byte> value)
@@ -318,10 +316,6 @@ public class MapFileParser(
                 else if (key.EqualsF("sun"))
                 {
                     shaders.Add(Resource.Shader(value, in line));
-                }
-                else if (!hasStyleLights && key.EqualsF("style") && className.EqualsIgnoreCase("light"u8))
-                {
-                    hasStyleLights = true;
                 }
                 // "music" ignored, doesn't work in etjump
             }
