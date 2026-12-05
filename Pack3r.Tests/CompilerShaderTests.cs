@@ -20,6 +20,8 @@ public sealed class CompilerShaderTests : IDisposable
             "q3map_map_decals.shader",
             "Q3MAP2_MAP_other.shader",
             "q3map2_othermap.shader",
+            "q3map2_map2.shader",
+            "q3map_mapx_decals.shader",
             "q3map_map_decals.txt",
             "map.shader",
             "custom_q3map_map.shader",

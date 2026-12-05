@@ -26,7 +26,7 @@ public class MapAssets
     public required Dictionary<Resource, List<ReferenceMiscModel>> MiscModels { get; init; }
 
     /// <summary>
-    /// Whether the map has stylelights, and the q3map_mapname.shader file needs to be included.
+    /// Whether the map has stylelights, and the q3map2_mapname.shader file should exist.
     /// </summary>
     public required bool HasStyleLights { get; init; }
 }
