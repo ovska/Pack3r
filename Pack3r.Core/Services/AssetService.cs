@@ -44,7 +44,6 @@ public class AssetService(
             ReferenceResources = assets.ReferenceResources,
             MiscModels = assets.MiscModels,
             Shaders = assets.Shaders,
-            HasStyleLights = assets.HasStyleLights,
         };
 
         if (options.ReferenceDebug)
@@ -75,7 +74,6 @@ public class AssetService(
 
             if (lightmaps.Count > 0)
             {
-                map.HasLightmaps = true;
                 bool timestampWarned = false;
 
                 foreach (var lightmap in lightmaps)

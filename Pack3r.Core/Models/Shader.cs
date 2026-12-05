@@ -28,9 +28,6 @@ public sealed class Shader(
     /// <summary>References to other shaders</summary>
     public List<QPath> Shaders { get; } = [];
 
-    /// <summary>Shader generates stylelights</summary>
-    public bool HasLightStyles { get; set; }
-
     /// <summary>Shader includes references to any files needed in pk3</summary>
     public bool NeededInPk3 => ForcePk3Include || Resources.Count > 0 || Shaders.Count > 0 || ImplicitMapping.HasValue;
 

@@ -454,10 +454,6 @@ public class ShaderParser(
                             logger.UnparsableKeyword(asset.FullPath, line.Index, "q3map_surfaceModel", line.Raw);
                         }
                         break;
-
-                    case ShaderKeyword.LightStyle:
-                        shader.HasLightStyles = true;
-                        break;
                 }
 
                 continue;
@@ -598,7 +594,6 @@ public class ShaderParser(
         SkyParms,
         SunShader,
         SurfaceModel,
-        LightStyle,
         ForceInclude,
     }
 
@@ -615,7 +610,6 @@ public class ShaderParser(
             ["skyparms"] = ShaderKeyword.SkyParms,
             ["sunshader"] = ShaderKeyword.SunShader,
             ["q3map_surfaceModel"] = ShaderKeyword.SurfaceModel,
-            ["q3map_lightstyle"] = ShaderKeyword.LightStyle,
             ["portal"] = ShaderKeyword.ForceInclude,
             ["fogvars"] = ShaderKeyword.ForceInclude,
             ["fogparms"] = ShaderKeyword.ForceInclude,

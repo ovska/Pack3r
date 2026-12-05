@@ -33,8 +33,6 @@ public sealed class Map : MapAssets, IDisposable
     /// </summary>
     public required DirectoryInfo ETMain { get; init; }
 
-    public bool HasLightmaps { get; set; }
-
     /// <summary>
     /// Renamable resources (mapscript etc)
     /// </summary>
