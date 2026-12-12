@@ -7,7 +7,7 @@ using Pack3r.Extensions;
 namespace Pack3r.Console;
 
 [CliCommand(
-    Description = "Pack3r, tool to create release-ready pk3s from NetRadiant maps",
+    Description = "Pack3r, tool to create release-ready pk3s from NetRadiant maps.\nTo compare and merge .map files, see: pack3r diff|except|merge --help",
     NameCasingConvention = CliNameCasingConvention.LowerCase,
     ShortFormAutoGenerate = false)]
 public class RootCommand

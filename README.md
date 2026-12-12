@@ -29,6 +29,7 @@
 - Extensive logging to trace why each file was included in the pk3, including the exact line/byte offset where in the file the shader/file was referenced.
 - Support for file discovery from pk3's and pk3dirs, such as `sd-mapobjects.pk3` or a texture/model pack extracted into a separate pk3dir to keep etmain clean
 - Warnings about possible pitfalls such as lightmaps from another compile, or image/audio formats not supported by ET 2.60b
+- Comparing and merging `.map` files by their contents, for mappers working on copies of the same map (see [below](#comparing-and-merging-maps))
 
 ## Usage
 `Pack3r <map> [options]`
@@ -97,8 +98,55 @@ Prints help about usage and possible options, and their default values
 Prints the build version, include this in bug reports
 
 
+## Comparing and merging maps
+
+Pack3r can also compare `.map` files by their contents, for example to merge the work of two mappers who each edited
+their own copy of the same map. Brushes and entities are matched by what they are, not by their `// entity N` or
+`// brush N` numbers, so reordering, renumbering and the order of faces or keys don't matter:
+- A brush is the same if its faces have the same plane points, texture alignment, shader and flags.
+- An entity is the same if it has the same key/value pairs and the same brushes.
+
+Numbers are compared by value (`64` and `64.000000` are the same), shader names and keys ignore case, and values don't.
+Items that aren't identical are recognized as *changed* when they're similar enough: a brush with some of its faces
+changed, retextured or moved as a whole, a light with a new color or position, a func_group with some of its brushes
+edited. The rest are added or removed. Only the brush primitives format is supported.
+
+### `diff <a.map> <b.map>`
+Lists what changed from `a` to `b`: `+` added, `-` removed, `~` changed, with line numbers in each file (`a:123`).
+Exit code is 0 if the maps are identical and 1 if they differ.
+- `-s, --summary` only print the counts
+- `--nopair` list changed items as removed and added
+
+### `except <a.map> <b.map> -o <out.map>`
+Writes what `a` has that `b` doesn't (added or changed brushes and entities, in their `a` version) as a new map, which can
+be imported as a prefab. A func_group whose keys didn't change is written with only its differing brushes.
+
+### `merge <ours.map> <theirs.map> -o <out.map> [-b <base.map>]`
+Merges their changes into our map, keeping our map's order and formatting.
+- With `-b, --base`, the map both were copied from, it's a three-way merge: additions, removals and changes made on
+  either side are all merged. A conflict is an item changed differently on both sides (e.g. the same brush moved by
+  both), or changed on one side and removed on the other, or a key with a different value on both sides. An entity
+  added by them with a `scriptname` already in use is also a conflict.
+- Without a base, only their additions are added: items missing from their map are kept, and items they changed are
+  conflicts, as it's not known which version is newer.
+
+If there are conflicts, nothing is written by default. The conflicting items of each side are written next to the output
+as `out.conflicts.ours.map`, `out.conflicts.theirs.map` (and `out.conflicts.base.map`), to import and review in the
+editor. Use `--resolve ours` or `--resolve theirs` to write the merge anyway with that side's version of each conflict.
+Existing output files are only overwritten with `-f, --force`.
+
+```bash
+# what did I change since sending the map to my teammate?
+.\Pack3r diff mymap_sent.map mymap.map
+# merge their copy into mine
+.\Pack3r merge mymap.map mymap_theirs.map --base mymap_sent.map -o mymap_merged.map
+# extract just the parts they added as a prefab
+.\Pack3r except mymap_theirs.map mymap_sent.map -o their_additions.map
+```
+
 ## Limitations
 - Usable only through CLI
+- `diff`, `except` and `merge` don't compare brushes geometrically: a brush whose plane points were written differently (e.g. after being rotated back and forth) is a change
 - Only brush primitives map format is supported (NetRadiant default)
 - Shaders/textures are coarsely parsed from `ase`, `md3`, `mdc`, `skin` files. Other model formats such as `obj` are not yet supported (open an issue). Models created by esoteric tools might not be parsed correctly even though radiant supports them
 - `terrain` shaders (1to2 etc) are not supported (open an issue)

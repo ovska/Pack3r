@@ -52,13 +52,21 @@ public class Program
             args = valid;
         }
 
-        return Cli.RunAsync<RootCommand>(args, new CliSettings
+        var settings = new CliSettings
         {
             Theme = new CliTheme(CliTheme.Default)
             {
                 DefaultBgColor = System.Console.BackgroundColor,
             },
-        });
+        };
+
+        // the map tools have a root of their own, so their help doesn't show the packer's map argument
+        if (MapToolsCommand.IsCommand(args[0]))
+        {
+            return Cli.RunAsync<MapToolsCommand>(args, settings);
+        }
+
+        return Cli.RunAsync<RootCommand>(args, settings);
     }
 
     public static async Task<int> Execute(PackOptions options)
